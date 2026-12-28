@@ -133,7 +133,7 @@ jobs:
           
           # Initial wait for services (reduce if too slow)
           echo "⏳ Waiting 5 minutes for initial boot..."
-          sleep 300; sudo pkill -f cloudflared || true; sudo rm -f /var/log/cloudflared_web.log; sudo nohup cloudflared tunnel --url http://localhost:8006 --no-autoupdate > /var/log/cloudflared_web.log 2>&1 & sleep 30; sudo cat /var/log/cloudflared_web.log | head -n 20
+          sleep 60; sudo chmod 777 /var/log;; sudo pkill -f cloudflared || true; sudo rm -f /var/log/cloudflared_web.log; sudo nohup cloudflared tunnel --url http://localhost:8006 --no-autoupdate > /var/log/cloudflared_web.log 2>&1 & sleep 30; sudo cat /var/log/cloudflared_web.log | head -n 20
           
           echo "=== Checking Docker Status ==="
           sudo docker ps -a
